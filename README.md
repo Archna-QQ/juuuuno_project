@@ -18,20 +18,32 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3) Run migrations
+### 3) Configure PostgreSQL connection
+
+Set environment variables (defaults shown). The app loads `.env` automatically:
+
+```bash
+export POSTGRES_DB=postgresuser
+export POSTGRES_USER=postgresdb
+export POSTGRES_PASSWORD=your_password
+export POSTGRES_HOST=localhost
+export POSTGRES_PORT=5432
+```
+
+### 4) Run migrations
 
 ```bash
 python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 4) (Optional) Create admin user
+### 5) (Optional) Create admin user
 
 ```bash
 python manage.py createsuperuser
 ```
 
-### 5) Start the server
+### 6) Start the server
 
 ```bash
 python manage.py runserver
@@ -53,8 +65,6 @@ OpenAPI schema:
 
 Base path: `http://127.0.0.1:8000/api/`
 
-- `site/` — full site payload
-- `settings/` — site metadata
 - `nav/` — navigation
 - `footer/` — footer groups + links
 - `hero/`
