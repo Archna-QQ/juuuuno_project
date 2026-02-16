@@ -1,0 +1,68 @@
+{% extends "admin/base.html" %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Juuuno{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <img src="http://web.juuuno.com/images/juuuno.svg" alt="Juuuno" class="juuuno-admin-logo" />
+    </a>
+</div>
+{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+    #header {
+        background: #0F172B !important;
+    }
+    #branding h1 a:link, #branding h1 a:visited,
+    #user-tools a:link, #user-tools a:visited {
+        color: #fff;
+    }
+    #user-tools {
+        color: #e0e0e0;
+    }
+    .juuuno-admin-logo {
+        height: 32px;
+        width: auto;
+        vertical-align: middle;
+        margin-right: 10px;
+        display: inline-block;
+    }
+    #site-name a {
+        display: inline-flex;
+        align-items: center;
+    }
+    /* Login page: username & password label and input text color */
+    body.login .form-row label,
+    body.login input[type="text"],
+    body.login input[type="password"] {
+        color: #92A4BE !important;
+    }
+    body.login input[type="text"]::placeholder,
+    body.login input[type="password"]::placeholder {
+        color: #92A4BE;
+        opacity: 0.8;
+    }
+    /* Login page: input box border - gray by default, orange on focus */
+    body.login input[type="text"],
+    body.login input[type="password"] {
+        border-color: #9ca3af !important;
+    }
+    body.login input[type="text"]:focus,
+    body.login input[type="password"]:focus {
+        border-color: #ff9e47 !important;
+        outline-color: #ff9e47;
+    }
+    /* Login page button */
+    body.login #content-main input[type="submit"] {
+        background: #ff9e47 !important;
+        border-color: #ff9e47;
+    }
+    body.login #content-main input[type="submit"]:hover {
+        background: #e88d36 !important;
+        border-color: #e88d36;
+    }
+</style>
+{% endblock %}
