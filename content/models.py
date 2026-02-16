@@ -91,7 +91,8 @@ class HeroSection(TimeStampedModel):
 class StatItem(TimeStampedModel):
     """Homepage KPI/stat block."""
     label = models.CharField(max_length=80)
-    value = models.CharField(max_length=80)
+    description = models.TextField(blank=True)
+    icon_url = models.CharField(max_length=255, blank=True)
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True)
 

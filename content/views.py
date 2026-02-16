@@ -133,7 +133,7 @@ def stats(request):
     """Return active KPI/stat items."""
     data = _list(
         StatItem.objects.filter(is_active=True),
-        ["id", "label", "value", "order", "extra_fields"],
+        ["id", "label", "description", "icon_url", "order", "extra_fields"],
     )
     return Response(data)
 
@@ -392,7 +392,7 @@ def site_payload(request):
         )[:1],
         "stats": _list(
             StatItem.objects.filter(is_active=True),
-            ["id", "label", "value", "order", "extra_fields"],
+            ["id", "label", "description", "icon_url", "order", "extra_fields"],
         ),
         "roadmap": _list(
             RoadmapPhase.objects.filter(is_active=True),

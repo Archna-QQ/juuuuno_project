@@ -65,7 +65,7 @@ class StatItemSerializer(serializers.ModelSerializer):
     """Serialize stat/KPI items."""
     class Meta:
         model = models.StatItem
-        fields = ["id", "label", "value", "order", "extra_fields"]
+        fields = ["id", "label", "description", "icon_url", "order", "extra_fields"]
 
 
 class RoadmapPhaseSerializer(serializers.ModelSerializer):
