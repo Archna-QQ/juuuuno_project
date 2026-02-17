@@ -307,22 +307,15 @@ def policies(request):
     return Response(data)
 
 
-@extend_schema(responses=TerminalPromptSerializer)
+@extend_schema(responses=TerminalPromptSerializer(many=True))
 @api_view(["GET"])
 def terminal(request):
-    """Return the active terminal prompt config."""
-    terminal_config = TerminalPrompt.objects.filter(is_active=True).first()
-    payload = {}
-    if terminal_config:
-        payload = {
-            "id": terminal_config.id,
-            "label": terminal_config.label,
-            "value": terminal_config.value,
-            "description": terminal_config.description,
-            "icon_url": terminal_config.icon_url,
-            "extra_fields": terminal_config.extra_fields,
-        }
-    return Response(payload)
+    """Return all active terminal prompt configs."""
+    data = _list(
+        TerminalPrompt.objects.filter(is_active=True),
+        ["id", "label", "value", "description", "icon_url", "extra_fields"],
+    )
+    return Response(data)
 
 
 @extend_schema(responses=ContentBlockSerializer)
