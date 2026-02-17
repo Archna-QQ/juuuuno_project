@@ -194,18 +194,10 @@ class PolicySerializer(serializers.ModelSerializer):
 
 
 class TerminalPromptSerializer(serializers.ModelSerializer):
-    """Serialize terminal mockup content."""
+    """Serialize terminal mockup content. 4 main fields: label, value, description, icon_url."""
     class Meta:
         model = models.TerminalPrompt
-        fields = [
-            "id",
-            "header",
-            "subheader",
-            "system_log",
-            "system_message",
-            "input_placeholder",
-            "extra_fields",
-        ]
+        fields = ["id", "label", "value", "description", "icon_url", "extra_fields"]
 
 
 class ContentBlockSerializer(serializers.ModelSerializer):

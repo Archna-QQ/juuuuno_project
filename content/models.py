@@ -285,16 +285,18 @@ class Policy(TimeStampedModel):
 
 
 class TerminalPrompt(TimeStampedModel):
-    """Terminal mockup copy and placeholders."""
-    header = models.CharField(max_length=120, blank=True)
-    subheader = models.TextField(blank=True)
-    system_log = models.TextField(blank=True)
-    system_message = models.TextField(blank=True)
-    input_placeholder = models.CharField(max_length=120, blank=True)
+    """Terminal mockup copy and placeholders. 4 main fields: label, value, description, icon_url."""
+    label = models.CharField(max_length=120, blank=True)
+    value = models.CharField(max_length=255, blank=True)
+    description = models.TextField(blank=True)
+    icon_url = models.CharField(max_length=255, blank=True)
     is_active = models.BooleanField(default=True)
 
+    class Meta:
+        ordering = ["id"]
+
     def __str__(self) -> str:
-        return self.header or "Terminal"
+        return self.label or "Terminal"
 
 
 class ContentBlock(TimeStampedModel):

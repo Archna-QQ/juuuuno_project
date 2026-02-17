@@ -316,11 +316,10 @@ def terminal(request):
     if terminal_config:
         payload = {
             "id": terminal_config.id,
-            "header": terminal_config.header,
-            "subheader": terminal_config.subheader,
-            "system_log": terminal_config.system_log,
-            "system_message": terminal_config.system_message,
-            "input_placeholder": terminal_config.input_placeholder,
+            "label": terminal_config.label,
+            "value": terminal_config.value,
+            "description": terminal_config.description,
+            "icon_url": terminal_config.icon_url,
             "extra_fields": terminal_config.extra_fields,
         }
     return Response(payload)
@@ -488,15 +487,7 @@ def site_payload(request):
         ),
         "terminal": _list(
             TerminalPrompt.objects.filter(is_active=True),
-            [
-                "id",
-                "header",
-                "subheader",
-                "system_log",
-                "system_message",
-                "input_placeholder",
-                "extra_fields",
-            ],
+            ["id", "label", "value", "description", "icon_url", "extra_fields"],
         )[:1],
     }
     return Response(payload)
