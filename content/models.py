@@ -269,6 +269,28 @@ class JobPosition(TimeStampedModel):
         return self.title
 
 
+class JobApplication(TimeStampedModel):
+    """Job application / resume submission for Join Us section. All fields mandatory."""
+
+    job = models.ForeignKey(
+        JobPosition,
+        on_delete=models.CASCADE,
+        related_name="applications",
+        help_text="Job position applied for",
+    )
+    name = models.CharField(max_length=160)
+    email = models.EmailField()
+    subject_protocol = models.CharField(max_length=255)
+    transmission_content = models.TextField()
+    resume = models.FileField(upload_to="resumes/%Y/%m/")
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.name} - {self.job.title}"
+
+
 class Policy(TimeStampedModel):
     """Policy/legal block content."""
     title = models.CharField(max_length=120)
@@ -282,6 +304,21 @@ class Policy(TimeStampedModel):
 
     def __str__(self) -> str:
         return self.title
+
+
+class Transmission(TimeStampedModel):
+    """Terminal form submission - name, email, subject_protocol, transmission_content."""
+
+    name = models.CharField(max_length=160)
+    email = models.EmailField()
+    subject_protocol = models.CharField(max_length=255)
+    transmission_content = models.TextField()
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.name} - {self.subject_protocol}"
 
 
 class TerminalPrompt(TimeStampedModel):

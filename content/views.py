@@ -12,6 +12,7 @@ from content.models import (
     Filing,
     FooterLinkGroup,
     HeroSection,
+    JobApplication,
     JobBenefit,
     JobPosition,
     LeadershipMember,
@@ -24,6 +25,7 @@ from content.models import (
     SiteSettings,
     StatItem,
     TerminalPrompt,
+    Transmission,
 )
 from content.serializers import (
     ContactChannelSerializer,
@@ -32,6 +34,7 @@ from content.serializers import (
     FilingSerializer,
     FooterLinkGroupSerializer,
     HeroSectionSerializer,
+    JobApplicationSerializer,
     JobBenefitSerializer,
     JobPositionSerializer,
     LeadershipMemberSerializer,
@@ -45,6 +48,7 @@ from content.serializers import (
     SiteSettingsSerializer,
     StatItemSerializer,
     TerminalPromptSerializer,
+    TransmissionSerializer,
 )
 
 
@@ -316,6 +320,32 @@ def terminal(request):
         ["id", "label", "value", "description", "icon_url", "extra_fields"],
     )
     return Response(data)
+
+
+@extend_schema(
+    request=TransmissionSerializer,
+    responses={201: TransmissionSerializer},
+)
+@api_view(["POST"])
+def terminal_transmission(request):
+    """Submit transmission from terminal form. Fields: name, email, subject_protocol, transmission_content, extra_fields."""
+    serializer = TransmissionSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response(serializer.data, status=201)
+
+
+@extend_schema(
+    request=JobApplicationSerializer,
+    responses={201: JobApplicationSerializer},
+)
+@api_view(["POST"])
+def job_application(request):
+    """Submit job application with resume (PDF only). All fields mandatory: job_id, name, email, subject_protocol, transmission_content, resume, extra_fields."""
+    serializer = JobApplicationSerializer(data=request.data)
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response(serializer.data, status=201)
 
 
 @extend_schema(responses=ContentBlockSerializer)

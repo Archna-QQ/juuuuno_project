@@ -193,11 +193,49 @@ class PolicySerializer(serializers.ModelSerializer):
         fields = ["id", "title", "body", "icon", "order", "extra_fields"]
 
 
+class TransmissionSerializer(serializers.ModelSerializer):
+    """Terminal transmission form submission."""
+
+    class Meta:
+        model = models.Transmission
+        fields = ["id", "name", "email", "subject_protocol", "transmission_content", "extra_fields"]
+
+
 class TerminalPromptSerializer(serializers.ModelSerializer):
     """Serialize terminal mockup content. 4 main fields: label, value, description, icon_url."""
     class Meta:
         model = models.TerminalPrompt
         fields = ["id", "label", "value", "description", "icon_url", "extra_fields"]
+
+
+class JobApplicationSerializer(serializers.ModelSerializer):
+    """Job application submission. All fields mandatory. Resume: PDF only."""
+
+    job_id = serializers.PrimaryKeyRelatedField(
+        queryset=models.JobPosition.objects.filter(is_active=True),
+        write_only=True,
+    )
+
+    class Meta:
+        model = models.JobApplication
+        fields = [
+            "job_id",
+            "name",
+            "email",
+            "subject_protocol",
+            "transmission_content",
+            "resume",
+            "extra_fields",
+        ]
+
+    def validate_resume(self, value):
+        if value and not value.name.lower().endswith(".pdf"):
+            raise serializers.ValidationError("Only PDF format is supported for resume.")
+        return value
+
+    def create(self, validated_data):
+        job_id = validated_data.pop("job_id")
+        return models.JobApplication.objects.create(job=job_id, **validated_data)
 
 
 class ContentBlockSerializer(serializers.ModelSerializer):

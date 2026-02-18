@@ -22,7 +22,9 @@ urlpatterns = [
     path("contact/", views.contact_channels, name="contact-channels"),
     path("jobs/benefits/", views.job_benefits, name="job-benefits"),
     path("jobs/positions/", views.job_positions, name="job-positions"),
+    path("jobs/apply/", views.job_application, name="job-application"),
     path("policies/", views.policies, name="policies"),
     path("terminal/", views.terminal, name="terminal"),
+    path("terminal/send/", views.terminal_transmission, name="terminal-transmission"),
     path("content/<str:key>/", views.content_block, name="content-block"),
 ]
