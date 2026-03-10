@@ -29,7 +29,7 @@ SECRET_KEY = 'django-insecure-!^grr*m+*t!^w@2z)40ot=&u%m2m04=3tnls2j8)y4pcqb8qm1
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["3.7.226.214","ec2-3-7-226-214.ap-south-1.compute.amazonaws.com", "admin.juuuno.com", "web.juuuno.com"]
+ALLOWED_HOSTS = ["3.7.226.214","ec2-3-7-226-214.ap-south-1.compute.amazonaws.com", "admin.juuuno.com", "web.juuuno.com","*"]
 
 
 # Application definition
@@ -81,13 +81,9 @@ WSGI_APPLICATION = 'juuuno.wsgi.application'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
 DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.getenv("POSTGRES_DB", "postgresdb"),
-        "USER": os.getenv("POSTGRES_USER", "postgresuser"),
-        "PASSWORD": os.getenv("POSTGRES_PASSWORD", ""),
-        "HOST": os.getenv("POSTGRES_HOST", "localhost"),
-        "PORT": os.getenv("POSTGRES_PORT", "5432"),
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -146,3 +142,8 @@ SPECTACULAR_SETTINGS = {
     "DESCRIPTION": "API for dynamic content powering the JUUUNO site.",
     "VERSION": "1.0.0",
 }
+STATIC_URL = 'static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]

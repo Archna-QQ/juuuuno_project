@@ -1,0 +1,523 @@
+body {
+  background-color: #020617 !important;
+  color: white;
+}
+
+/* Main content */
+#content {
+  background: linear-gradient(145deg, #0b1626, #081220);
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+/* Breadcrumb container */
+.breadcrumbs{
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Form module */
+body.change-form .module {
+  background-color: #0f172a !important;
+  border-radius: 16px;
+  padding: 20px;
+  border: none !important;
+}
+
+/* Inputs */
+body.change-form input,
+body.change-form textarea,
+body.change-form select {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding: 10px 14px !important;
+}
+
+/* Submit row */
+.submit-row {
+  background-color: #0f172a !important;
+  border-top: none !important;
+}
+
+/* App auth card */
+.app-auth.module {
+  background: rgba(15, 28, 46, 0.8) !important;
+  border-radius: 24px !important;
+  padding: 30px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Table rows divider */
+.app-auth table tr {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Model names */
+.app-auth table th a {
+  color: #8ea9c9 !important;
+  font-size: 18px;
+}
+
+/* Add/Change links */
+.app-auth table td a {
+  color: #8ea9c9 !important;
+}
+/*  */
+/*  */
+
+#content-related,
+.module#recent-actions-module {
+  background: #0f172a !important;
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #cbd5e1 !important;
+}
+
+/* Recent actions heading */
+#content-related h2 {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  border-bottom: 0.1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Recent actions inner area */
+#content-related .module {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Remove grey row background */
+.app-list table tr {
+  background: transparent !important;
+}
+
+/* Make rows dark */
+.app-list table tr {
+  background: #0f172a !important;
+}
+
+/* Light subtle row divider */
+.app-list table tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Remove last row border */
+.app-list table tr:last-child {
+  border-bottom: none !important;
+}
+
+/* Remove table white background */
+.app-list table {
+  background: #0f172a !important;
+}
+
+/* 
+   CONTENT HEADER STRIP
+ */
+.app-list caption {
+  background: #1e293b !important;
+  color: #8fbfff !important;
+  padding: 12px 20px !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+/* 
+   LIGHT CARD BORDER EFFECT
+================================= */
+.app-list,
+.app-auth {
+  background: #0f172a !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  padding: 20px !important;
+}
+
+/* Force full background */
+html,
+body {
+  background: #020617 !important;
+}
+
+/* Remove white wrapper areas */
+#container,
+#main,
+#content,
+#content-main,
+#content-related {
+  background: #020617 !important;
+}
+
+/* Dark cards */
+.app-list,
+.app-auth,
+.module,
+.module table {
+  background: #0f172a !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 20px !important;
+}
+
+/* Remove all unwanted borders */
+* {
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Table rows */
+.app-list table tr,
+.app-auth table tr {
+  background: #0f172a !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Remove last row border */
+.app-list table tr:last-child,
+.app-auth table tr:last-child {
+  border-bottom: none !important;
+}
+
+/* Right sidebar (Recent actions) */
+#content-related,
+#recent-actions-module {
+  background: #0f172a !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 16px !important;
+}
+
+/* Headings */
+.app-list caption,
+.app-auth caption {
+  background: #1e293b !important;
+  color: #8fbfff !important;
+  padding: 12px 20px !important;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+/* Links */
+a {
+  color: #8fbfff !important;
+}
+
+/* Sidebar main wrapper */
+#nav-sidebar {
+  background: #0f172a !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Sidebar inner scrolling area */
+#nav-sidebar .module {
+  background: #0f172a !important;
+  border: none !important;
+}
+
+/* Sidebar section headers (AUTHENTICATION / CONTENT) */
+#nav-sidebar caption,
+#nav-sidebar h2 {
+  background: #1e293b !important;
+  color: #8fbfff !important;
+  border: none !important;
+}
+
+/* Sidebar links */
+#nav-sidebar a {
+  color: #cbd5e1 !important;
+}
+
+/* Sidebar rows */
+#nav-sidebar table tr {
+  background: #0f172a !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Remove white outer container */
+#container {
+  background: #020617 !important;
+}
+
+/* Main changelist wrapper */
+.change-list,
+#changelist,
+#changelist-form {
+  background: #0f172a !important;
+  border: none !important;
+}
+
+/* Search + result box */
+.change-list .module,
+.change-list .results,
+.change-list .paginator,
+.change-list .actions {
+  background: #0f172a !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Search input full strip */
+.change-list #changelist-search {
+  background: #0f172a !important;
+  border: none !important;
+}
+
+/* Inner search input */
+.change-list #changelist-search input[type="text"] {
+  background: #1e293b !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 0 groups text area */
+.change-list .results table,
+.change-list .results {
+  background: #0f172a !important;
+}
+
+/* Remove any remaining white */
+.change-list * {
+  background-color: inherit !important;
+}
+/*  */
+/*  */
+
+.selector-available-title,
+.selector-chosen-title {
+  background: transparent !important;
+  color: transparent !important;
+  padding: 8px !important;
+  border: none !important;
+}
+
+/* Remove white box of permission selector */
+.selector-available,
+.selector-chosen {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Remove full outer white container */
+.selector .help {
+  color: transparent !important;
+}
+
+.selector-available select,
+.selector-chosen select {
+  scrollbar-width: none !important;
+}
+
+.selector-available select::-webkit-scrollbar,
+.selector-chosen select::-webkit-scrollbar {
+  display: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+.selector select option {
+  color: transparent !important;
+}
+/*  */
+/* Middle arrow container */
+.selector .selector-chooser {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  background: transparent !important;
+}
+/*  */
+/* Disabled text thoda fade */
+.selector .selector-add:disabled,
+.selector .selector-remove:disabled {
+  color: rgba(255, 255, 255, 0.35) !important;
+  cursor: default !important;
+}
+/*  */
+
+.selector-chooseall,
+.selector-clearall {
+  background: transparent !important;
+  background-color: transparent !important;
+
+  border: none !important;
+  box-shadow: none !important;
+
+  padding: 0 !important;
+  margin: 0 auto !important;
+
+  color: whitesmoke !important; /* Text color */
+  opacity: 1 !important;
+}
+
+/* Hover effect */
+.selector-chooseall:hover,
+.selector-clearall:hover {
+  background: transparent !important;
+  text-decoration: underline;
+}
+/*  */
+/* REMOVE SEPARATE LOOK OF SUBMIT ROW */
+/* Remove bottom gap */
+.submit-row {
+  margin: 0 !important;
+  padding: 25px 0 0 0 !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Make main form card hold everything */
+body.change-form #content-main form {
+  background: #0f172a !important;
+  padding: 30px !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Remove extra bottom spacing */
+body.change-form .module {
+  margin-bottom: 0 !important;
+}
+/*  */
+
+.selector .selector-filter {
+  position: relative;
+  margin-bottom: 12px;
+  width: 100%;
+  padding: 0;
+}
+
+/* Search input */
+.selector .selector-filter input {
+  display: block;
+  width: 100% !important;
+  padding: 10px 14px 10px 38px !important;
+  box-sizing: border-box;
+  background: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 8px !important;
+  color: #fff !important;
+}
+
+/* Search icon */
+.selector .selector-filter label {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-80%);
+  margin: 0;
+  padding: 0;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/*  */
+
+/* Labels like Name:, Permissions: */
+.form-row label,
+.required label,
+label {
+  color: #cbd5e1;
+}
+/* Permissions legend text */
+fieldset legend {
+  color: #ffffff !important;
+}
+
+/* Specifically permissions legend only */
+legend[for="id_permissions"] {
+  color: #ffffff !important;
+}
+/*  */
+/* Chosen permissions label orange */
+#id_permissions_to_label {
+  color: #ff9e47 !important;
+}
+/*  */
+#id_permissions_to {
+  background: #ff9e470d !important;
+  border: #ff7a00;
+}
+/*  */
+/* Fix filter container */
+.selector .selector-filter {
+  position: relative !important;
+  width: 100% !important;
+  display: block !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 12px !important;
+}
+
+/* Fix input width */
+.selector .selector-filter input {
+  width: 100% !important;
+  height: 40px;
+  padding: 10px 14px 10px 38px !important;
+  box-sizing: border-box;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  color: #fff;
+}
+
+/* Search icon */
+.selector .selector-filter label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+
+/*  */
+/* chooser container */
+.selector-chooser{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:16px;
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+/* buttons style */
+.selector-chooser button{
+    width:30px;
+    height:30px;
+    border-radius:10px;
+    border:1px solid rgba(0,0,0,0.1);
+   background: #1e293b !important;
+    color:#fff;
+    font-size:0;          /* hide text */
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+
+/* next arrow */
+ #id_permissions_add::before{
+    content: ">";
+    font-size:20px;
+} 
+
+/* previous arrow */
+ #id_permissions_remove::before{
+    content: "<";
+    font-size:20px;
+} 
+
+/* disabled */
+.selector-chooser button:disabled{
+    opacity:0.4;
+    cursor:not-allowed;
+} 
+/*  */
+ .theme-toggle {
+    display: none !important;
+     background: transparent;
+} 
+ 
+ 
+
+    

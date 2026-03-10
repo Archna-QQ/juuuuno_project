@@ -1,24 +1,34 @@
 {% extends "admin/base.html" %}
+{% load static %}
 
-{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Juuuno{% endblock %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Juuuno
+x{% endblock %}
 
 {% block branding %}
 <div id="site-name">
     <a href="{% url 'admin:index' %}">
         <img src="http://web.juuuno.com/images/juuuno.svg" alt="Juuuno" class="juuuno-admin-logo" />
     </a>
+
+    
+    
 </div>
+
+
+
 {% endblock %}
 
 {% block extrastyle %}
 {{ block.super }}
+<link rel="stylesheet" href="{% static 'css/custom_admin.css' %}">
+
 <style>
     #header {
-        background: #0F172B !important;
+        background: #060E25 !important;
     }
     #branding h1 a:link, #branding h1 a:visited,
     #user-tools a:link, #user-tools a:visited {
-        color: #fff;
+        color:  #1e293b;
     }
     #user-tools {
         color: #e0e0e0;
@@ -48,7 +58,7 @@
     /* Login page: input box border - gray by default, orange on focus */
     body.login input[type="text"],
     body.login input[type="password"] {
-        border-color: #9ca3af !important;
+        border-color: none !important;
     }
     body.login input[type="text"]:focus,
     body.login input[type="password"]:focus {
@@ -64,5 +74,10 @@
         background: #e88d36 !important;
         border-color: #e88d36;
     }
+  
+
+    
+
+
 </style>
 {% endblock %}
